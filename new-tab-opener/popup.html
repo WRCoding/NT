@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>New Tab Opener 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      color: #333;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+    .setting-item:not(:last-child) {
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .setting-label {
+      flex: 1;
+    }
+    .toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+    }
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 22px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #1a73e8;
+    }
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px;
+      background: #f5f5f5;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #666;
+      text-align: center;
+    }
+    .exclude-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #eee;
+    }
+    .exclude-title {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .exclude-input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .exclude-input {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .exclude-input:focus {
+      outline: none;
+      border-color: #1a73e8;
+    }
+    .add-btn {
+      padding: 6px 12px;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .add-btn:hover {
+      background: #1557b0;
+    }
+    .exclude-list {
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .exclude-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      background: #f9f9f9;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .exclude-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      padding: 2px 6px;
+      font-size: 14px;
+    }
+    .remove-btn:hover {
+      color: #e53935;
+    }
+    .empty-list {
+      color: #999;
+      font-size: 11px;
+      text-align: center;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="title">New Tab Opener</div>
+
+  <div class="setting-item">
+    <span class="setting-label">页面链接</span>
+    <label class="toggle">
+      <input type="checkbox" id="pageLinks">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="setting-item">
+    <span class="setting-label">书签栏</span>
+    <label class="toggle">
+      <input type="checkbox" id="bookmarks">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="setting-item">
+    <span class="setting-label">地址栏输入</span>
+    <label class="toggle">
+      <input type="checkbox" id="addressBar">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="status" id="status">所有链接将在当前页右侧新标签页打开</div>
+
+  <div class="exclude-section">
+    <div class="exclude-title">排除名单</div>
+    <div class="exclude-input-row">
+      <input type="text" id="excludeInput" class="exclude-input" placeholder="输入域名，如 example.com">
+      <button id="addExclude" class="add-btn">添加</button>
+    </div>
+    <div id="excludeList" class="exclude-list">
+      <div class="empty-list">暂无排除网站</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
